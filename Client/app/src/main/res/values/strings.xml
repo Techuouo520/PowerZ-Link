@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PowerZ Link</string>
+    <string name="channel_service">连接服务</string>
+    <string name="channel_service_desc">保持仪表连接</string>
+    <string name="notif_title">PowerZ Link</string>
+</resources>

@@ -1,0 +1,18 @@
+/Desktop/target/
+/Client/.gradle/
+/Client/build/
+/Client/app/build/
+/Client/.kotlin/
+/Client/local.properties
+/Client/keystore.properties
+/Client/*.jks
+/Client/*.keystore
+/apatch-release.jks
+/KM003C HID接口/
+*.apk
+*.aab
+*.idsig
+/.idea/
+/schedule.md
+/Error.md
+/AGENTS.md

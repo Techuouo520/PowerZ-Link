@@ -1,0 +1,38 @@
+[package]
+name = "powerz-link"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+description = "KM003C desktop client, USB meter CLI and LAN server"
+license = "GPL-3.0-only"
+
+[features]
+default = ["gui"]
+gui = ["dep:directories", "dep:eframe", "dep:egui_plot", "dep:rfd", "dep:wgpu", "dep:windows-sys"]
+
+[dependencies]
+km003c-lib = { version = "0.4.0", features = ["usbpd"] }
+nusb = "0.2"
+serialport = "4.7"
+thiserror = "2"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal", "io-util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "ansi", "env-filter"] }
+directories = { version = "6", optional = true }
+eframe = { version = "0.33.3", optional = true, default-features = false, features = ["default_fonts", "wgpu", "x11", "wayland"] }
+egui_plot = { version = "0.34", optional = true }
+rfd = { version = "0.17", optional = true }
+wgpu = { version = "27", optional = true, default-features = false, features = ["std", "wgsl", "vulkan", "metal", "dx12", "gles"] }
+
+[target.'cfg(windows)'.dependencies]
+bytes = "1"
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+windows-sys = { version = "0.61", optional = true, features = ["Win32_Foundation", "Win32_System_Console", "Win32_Storage_FileSystem"] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+codegen-units = 8
+strip = "symbols"
